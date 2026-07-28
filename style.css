@@ -1,0 +1,640 @@
+/* --- Estilos Generales y Modo Oscuro Cinematográfico --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Roboto', sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background-color: #0b0b0b;
+    color: #e0e0e0;
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    color: #ffffff;
+}
+
+/* --- Animaciones Básicas --- */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideInDown {
+    from { transform: translateY(-30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.03); }
+    100% { transform: scale(1); }
+}
+
+.animate__fadeIn { animation: fadeIn 1s ease-in; }
+.animate__slideInDown { animation: slideInDown 0.8s ease-out; }
+.animate__pulse { animation: pulse 1.5s infinite; }
+.delay-1 { animation-delay: 0.3s; }
+
+/* --- Header --- */
+.header {
+    background-color: rgba(11, 11, 11, 0.95);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 8%;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+}
+
+.logo {
+    font-weight: 900;
+    font-size: 24px;
+    color: #DA291C;
+}
+
+.logo span {
+    color: #ffffff;
+    font-weight: 400;
+}
+
+.btn-header {
+    background-color: #DA291C;
+    color: white;
+    padding: 8px 18px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: background 0.3s;
+}
+
+.btn-header:hover {
+    background-color: #b52015;
+}
+
+/* --- Hero Section --- */
+.hero {
+    background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.75)), url('https://images.unsplash.com/photo-1574375927938-d5a98e8ffe85?auto=format&fit=crop&w=1350&q=80') no-repeat center center/cover;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    padding: 0 20px;
+}
+
+.hero-content {
+    max-width: 800px;
+    margin-top: 60px;
+}
+
+.hero h1 {
+    font-size: 42px;
+    font-weight: 900;
+    margin-bottom: 20px;
+    color: white;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.8);
+}
+
+.hero p {
+    font-size: 18px;
+    margin-bottom: 30px;
+    font-weight: 300;
+    color: #d1d1d1;
+}
+
+.btn-primary {
+    background-color: #DA291C;
+    color: white;
+    padding: 15px 30px;
+    font-size: 18px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 5px;
+    display: inline-block;
+    box-shadow: 0 4px 15px rgba(218, 41, 28, 0.4);
+    transition: transform 0.2s, background 0.3s;
+}
+
+.btn-primary:hover {
+    transform: scale(1.05);
+    background-color: #b52015;
+}
+
+/* --- 🎬 Catálogo Visual / Portadas con Hover Dinámico --- */
+.streaming-catalog {
+    padding: 55px 8%;
+    background-color: #121212;
+    text-align: center;
+}
+
+.streaming-catalog h2 {
+    font-size: 30px;
+    margin-bottom: 8px;
+    color: #ffffff;
+}
+
+.catalog-subtitle {
+    color: #999;
+    font-size: 15px;
+    margin-bottom: 35px;
+}
+
+.poster-grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.poster-card {
+    flex: 1;
+    min-width: 250px;
+    height: 380px;
+    border-radius: 8px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.6);
+    border: 1px solid #222;
+    transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* Efecto hover: se levanta, escala 5% y proyecta sombra roja */
+.poster-card:hover {
+    transform: translateY(-8px) scale(1.05);
+    box-shadow: 0 14px 30px rgba(218, 41, 28, 0.5);
+    z-index: 10;
+}
+
+.poster-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.poster-card:hover img {
+    transform: scale(1.03);
+}
+
+.poster-info {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    background: linear-gradient(transparent, rgba(0,0,0,0.95));
+    padding: 25px 15px 15px;
+    text-align: left;
+}
+
+.poster-info span {
+    background-color: #DA291C;
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 5px 10px;
+    border-radius: 3px;
+    letter-spacing: 0.5px;
+}
+
+/* --- Cómo Funciona --- */
+.how-it-works {
+    padding: 55px 8%;
+    background-color: #181818;
+    text-align: center;
+}
+
+.how-it-works h2 {
+    font-size: 30px;
+    margin-bottom: 30px;
+}
+
+.steps-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.step-card {
+    background: #202020;
+    padding: 25px;
+    border-radius: 8px;
+    flex: 1;
+    min-width: 250px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    position: relative;
+    border-top: 4px solid #DA291C;
+    text-align: center;
+}
+
+.step-number {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    font-size: 24px;
+    font-weight: 900;
+    color: #333;
+}
+
+.step-card i {
+    font-size: 32px;
+    color: #DA291C;
+    margin-bottom: 12px;
+}
+
+.step-card h3 {
+    margin-bottom: 8px;
+    font-size: 18px;
+    color: #fff;
+}
+
+.step-card p {
+    color: #aaa;
+    font-size: 14px;
+}
+
+/* --- Beneficios --- */
+.benefits {
+    padding: 55px 8%;
+    text-align: center;
+    background-color: #121212;
+}
+
+.benefits h2 {
+    font-size: 30px;
+    margin-bottom: 30px;
+}
+
+.benefits-grid {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.card {
+    background: #1c1c1c;
+    padding: 25px;
+    border-radius: 8px;
+    flex: 1;
+    min-width: 280px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    border-top: 4px solid #DA291C;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.hover-shadow:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(218, 41, 28, 0.2);
+}
+
+.card i {
+    font-size: 30px;
+    color: #DA291C;
+    margin-bottom: 12px;
+}
+
+.card h3 {
+    margin-bottom: 12px;
+    color: #fff;
+}
+
+.card p {
+    color: #aaa;
+    font-size: 14px;
+}
+
+/* --- Urgencia Promo --- */
+.urgency-promo {
+    background-color: #DA291C;
+    color: white;
+    padding: 30px 8%;
+    text-align: center;
+}
+
+.promo-box h2 {
+    color: white;
+    font-size: 24px;
+    margin-bottom: 6px;
+}
+
+.promo-box p {
+    font-size: 15px;
+    margin-bottom: 12px;
+}
+
+.countdown {
+    font-size: 16px;
+    font-weight: 700;
+    background: rgba(0, 0, 0, 0.3);
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 5px;
+}
+
+.timer {
+    color: #ffeb3b;
+}
+
+/* --- Testimonios --- */
+.testimonials {
+    padding: 50px 8%;
+    background-color: #181818;
+    text-align: center;
+}
+
+.testimonials h2 {
+    font-size: 30px;
+    margin-bottom: 30px;
+}
+
+.testimonial-container {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.testimonial-card {
+    background: #252525;
+    padding: 35px 25px;
+    border-radius: 10px;
+    max-width: 400px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+    text-align: center;
+    border: 1px solid #333;
+    border-bottom: 4px solid #DA291C;
+}
+
+.stars {
+    font-size: 18px;
+    margin-bottom: 12px;
+    letter-spacing: 2px;
+}
+
+.testimonial-card p {
+    font-style: italic;
+    color: #ddd;
+    margin-bottom: 15px;
+    font-size: 15px;
+    line-height: 1.5;
+}
+
+.testimonial-card img {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 8px;
+    border: 2px solid #DA291C;
+}
+
+.testimonial-card h4 {
+    color: #fff;
+    font-size: 15px;
+    margin-bottom: 2px;
+}
+
+.testimonial-card span {
+    font-size: 13px;
+    color: #999;
+}
+
+.trust-brands {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.brand-badge {
+    background-color: #262626;
+    color: #ffffff;
+    padding: 8px 16px;
+    border-radius: 4px;
+    font-weight: 700;
+    font-size: 14px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.2);
+    border: 1px solid #333;
+    letter-spacing: 1px;
+}
+
+/* --- Franja de Compatibilidad --- */
+.compatibility-bar {
+    background-color: #121212;
+    color: #ffffff;
+    padding: 16px 8%;
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    border-top: 3px solid #DA291C;
+    border-bottom: 3px solid #DA291C;
+}
+
+.compatibility-bar span {
+    color: #ddd;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.compatibility-bar i {
+    color: #DA291C;
+}
+
+/* --- Sección de Registro --- */
+.register-section {
+    padding: 55px 8%;
+    background-color: #181818;
+    display: flex;
+    justify-content: center;
+}
+
+.register-container {
+    background: #222222;
+    padding: 35px;
+    border-radius: 8px;
+    max-width: 600px;
+    width: 100%;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.5);
+    border-top: 5px solid #DA291C;
+    text-align: center;
+}
+
+.register-container h2 {
+    color: #ffffff;
+    margin-bottom: 8px;
+    font-size: 26px;
+}
+
+.register-container p {
+    margin-bottom: 25px;
+    color: #aaa;
+    font-size: 15px;
+}
+
+.form {
+    text-align: left;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 700;
+    font-size: 14px;
+    color: #ddd;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 11px;
+    background-color: #151515;
+    border: 1px solid #333;
+    border-radius: 4px;
+    font-size: 15px;
+    color: white;
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: #DA291C;
+}
+
+.btn-submit {
+    width: 100%;
+    background-color: #DA291C;
+    color: white;
+    padding: 14px;
+    border: none;
+    border-radius: 4px;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.btn-submit:hover {
+    background-color: #b52015;
+}
+
+.terms {
+    font-size: 12px;
+    color: #777;
+    margin-top: 12px;
+    text-align: center;
+}
+
+/* --- Bloque Final Negro con CTA --- */
+.final-cta {
+    background-color: #0d0d0d;
+    color: white;
+    text-align: center;
+    padding: 55px 20px;
+    border-top: 1px solid #222;
+}
+
+.final-cta h3 {
+    color: white;
+    font-size: 26px;
+    max-width: 800px;
+    margin: 0 auto;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+/* --- Footer Completo y Ordenado --- */
+.footer {
+    background-color: #050505;
+    color: #888;
+    padding: 40px 8% 20px;
+    border-top: 1px solid #1f1f1f;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+}
+
+.footer-col {
+    flex: 1;
+    min-width: 200px;
+}
+
+.footer-col h4 {
+    color: #fff;
+    font-size: 16px;
+    margin-bottom: 15px;
+    font-weight: 700;
+}
+
+.footer-col ul {
+    list-style: none;
+}
+
+.footer-col ul li {
+    margin-bottom: 8px;
+}
+
+.footer-col ul li a, .footer-col p {
+    color: #888;
+    text-decoration: none;
+    font-size: 14px;
+    transition: color 0.3s;
+}
+
+.footer-col ul li a:hover {
+    color: #DA291C;
+}
+
+.social-icons {
+    display: flex;
+    gap: 12px;
+}
+
+.social-icons a {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 36px;
+    height: 36px;
+    background-color: #1a1a1a;
+    color: #fff;
+    border-radius: 50%;
+    transition: background 0.3s;
+    text-decoration: none;
+}
+
+.social-icons a:hover {
+    background-color: #DA291C;
+}
+
+.footer-bottom {
+    text-align: center;
+    padding-top: 20px;
+    border-top: 1px solid #151515;
+    font-size: 13px;
+    color: #666;
+}
